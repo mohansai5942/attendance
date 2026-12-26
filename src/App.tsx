@@ -10,7 +10,9 @@ import Reports from './pages/Reports';
 export default function App() {
   return (
     <AppProvider>
-      <Router>
+      {/* basename follows the Vite base: '/' locally, '/attendance' on
+          GitHub Pages, so routes match under the repo subpath. */}
+      <Router basename={import.meta.env.BASE_URL.replace(/\/$/, '') || '/'}>
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Dashboard />} />
